@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "ad": "Simbiyoz kanit veri seti",
+    "surum": "2026-12-20",
+    "amac": "Bir firmanin atiginin baska bir firmanin hammaddesi oldugunu kaynakli veriyle gostermek; her eslesme icin kacinilan CO2 ve geri kazanim oranini hesaplamak.",
+    "co2_formulu": "kacinilan_tCO2e = ton * (EF_depolama - EF_geri_donusum) / 0.90718",
+    "co2_formulu_aciklama": "EPA WARM v16 faktorleri 'kisa ton' basinadir; 0.90718 ile bolunerek metrik tona cevrilir. Fark, atigin duzenli depolamaya gitmek yerine geri donusturulmesiyle (yeni hammadde uretimi dahil) kacinilan emisyondur.",
+    "geri_kazanim_orani_formulu": "geri_kazanim_orani = R kodlu islemlere giden ton / toplam atik tonu (R1-R13 geri kazanim, D1-D15 bertaraf; Atik Yonetimi Yonetmeligi Ek-2/A ve Ek-2/B)",
+    "uyari": [
+      "WARM ABD verisiyle hazirlanmistir (ABD sebekesi, ABD depolama gazi toplama oranlari). Turkiye'ye ozel faktor bulundugunda degistirilebilir parametre olarak tutun.",
+      "Demir/celik icin 'Steel Cans' faktoru EPA'nin kendi vekil (surrogate) onerisidir.",
+      "Mermer tozu, tekstil, dokum kumu ve su icin WARM'da faktor yok; bunlar null birakildi, tesise ozel veriyle hesaplanir.",
+      "Ankutsan'in atik karton kullandigi sitesinden teyit edilemedi (site okunamadi). Sektorde testliner/fluting kagidi atik kartondan uretilir (Kipas ornegi). Sunumdan once Ankutsan'a sorun."
+    ],
+    "kaynaklar": {
+      "EPA_WARM_v16": "https://www.epa.gov/system/files/documents/2024-01/warm_management_practices_v16_dec.pdf",
+      "EPA_vekil_malzemeler": "https://archive.epa.gov/epawaste/conserve/tools/warm/pdfs/chapter8.pdf",
+      "TUIK_atik_2024": "https://www.alomaliye.com/2025/11/10/atik-istatistikleri-2024/"
+    }
+  },
+  "faktorler": [
+    {"malzeme": "Oluklu karton", "atik_kodlari": ["15 01 01"], "warm_geri_donusum": -3.14, "warm_depolama": 0.18, "kacinilan_tCO2e_per_ton": 3.66},
+    {"malzeme": "Karisik kagit", "atik_kodlari": ["15 01 01", "19 12 01"], "warm_geri_donusum": -3.55, "warm_depolama": 0.07, "kacinilan_tCO2e_per_ton": 3.99},
+    {"malzeme": "Demir/celik (vekil: Steel Cans)", "atik_kodlari": ["12 01 01", "12 01 02", "15 01 04"], "warm_geri_donusum": -1.83, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 2.04},
+    {"malzeme": "Aluminyum", "atik_kodlari": ["12 01 03"], "warm_geri_donusum": -9.13, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 10.09},
+    {"malzeme": "Karisik metal", "atik_kodlari": ["12 01 01", "12 01 03"], "warm_geri_donusum": -4.39, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 4.86},
+    {"malzeme": "Karisik plastik", "atik_kodlari": ["15 01 02", "12 01 05"], "warm_geri_donusum": -0.93, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 1.05},
+    {"malzeme": "HDPE", "atik_kodlari": ["15 01 02"], "warm_geri_donusum": -0.76, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 0.86},
+    {"malzeme": "PET", "atik_kodlari": ["15 01 02"], "warm_geri_donusum": -1.04, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 1.17},
+    {"malzeme": "Ahsap (Dimensional Lumber)", "atik_kodlari": ["03 01 05", "15 01 03"], "warm_geri_donusum": -1.66, "warm_depolama": -0.92, "kacinilan_tCO2e_per_ton": 0.82},
+    {"malzeme": "Ucucu kul", "atik_kodlari": ["10 01 02"], "warm_geri_donusum": -0.87, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 0.98},
+    {"malzeme": "Cam", "atik_kodlari": ["15 01 07"], "warm_geri_donusum": -0.28, "warm_depolama": 0.02, "kacinilan_tCO2e_per_ton": 0.33},
+    {"malzeme": "Gida atigi (kompost)", "atik_kodlari": ["02 03 04", "02 05 01"], "warm_geri_donusum": -0.15, "warm_depolama": 0.50, "kacinilan_tCO2e_per_ton": 0.72, "not": "Geri donusum yerine kompost degeri kullanildi."}
+  ],
+  "eslesmeler": [
+    {
+      "atik": "Oluklu karton / kagit ambalaj",
+      "atik_kodu": "15 01 01",
+      "veren": "Her sektorden kucuk firma (ambalaj acan her atolye)",
+      "alan": "Kagit fabrikasi (testliner, fluting)",
+      "ornek_alici": "Kipas Kagit (Soke): yilda 425 bin ton kagidi %100 atik kagittan uretiyor. Ankutsan (Antalya OSB, Dosemealti): yilda 300 bin ton kagit uretiyor, Burdur'a en yakin buyuk alici.",
+      "kanit": ["https://kipas.com.tr/en/?p=5787", "https://packagingfair.com/en/exhibitor-list/ankutsan-antalya-kutu-san-oluklu-mukavva-kagit-tic-as-137486-3095", "https://www.kariyer.net/is-ilani/ankutsan-antalya-kutu-sanayi-oluklu-mukavva-kagit-sevkiyat-personeli-3700776"],
+      "kacinilan_tCO2e_per_ton": 3.66
+    },
+    {
+      "atik": "Demir talasi ve hurdasi",
+      "atik_kodu": "12 01 01",
+      "veren": "Metal isleme, makine, mobilya atolyeleri",
+      "alan": "Elektrik ark ocakli celik tesisi (hurdaci uzerinden)",
+      "ornek_alici": "Bolgedeki lisansli hurda toplayicilari; nihai alici celik tesisi",
+      "kanit": ["https://archive.epa.gov/epawaste/conserve/tools/warm/pdfs/chapter8.pdf"],
+      "kacinilan_tCO2e_per_ton": 2.04
+    },
+    {
+      "atik": "Mermer kesme atigi / mermer tozu",
+      "atik_kodu": "01 04 13",
+      "veren": "Burdur ve Isparta mermer isleme tesisleri",
+      "alan": "Cimento fabrikasi (klinker yerine katki)",
+      "ornek_alici": "Goltas Cimento (Isparta): SDU deneyinde klinkerin %10'u yerine mermer tozu konan cimento referansa en yakin dayanimi verdi.",
+      "kanit": ["https://dergipark.org.tr/tr/download/article-file/254742"],
+      "kacinilan_tCO2e_per_ton": null,
+      "not": "Cimento fabrikasinin klinker orani verisiyle hesaplanir."
+    },
+    {
+      "atik": "Seker pancari kuspesi",
+      "atik_kodu": "yan urun",
+      "veren": "Burdur Seker Fabrikasi",
+      "alan": "Sut ve besi hayvanciligi (silaj)",
+      "ornek_alici": "Burdur'daki hayvancilik isletmeleri; kent merkezinde kuspe silaji koku sikayetleri de haberlere konu oldu.",
+      "kanit": ["https://www.sozcu.com.tr/burdur-da-kuspe-isyani-40-bin-silaj-kenti-kokuttu-belediye-cezayi-kesti-p339096"],
+      "kacinilan_tCO2e_per_ton": null
+    },
+    {
+      "atik": "Ahsap talas, yonga, kirpinti",
+      "atik_kodu": "03 01 05",
+      "veren": "Mobilya ve dograma atolyeleri",
+      "alan": "Yonga levha / MDF fabrikasi, biyokutle",
+      "ornek_alici": "Bolgedeki levha uretim tesisleri (teyit edilecek)",
+      "kanit": ["https://www.epa.gov/system/files/documents/2024-01/warm_management_practices_v16_dec.pdf"],
+      "kacinilan_tCO2e_per_ton": 0.82
+    },
+    {
+      "atik": "Plastik ambalaj ve talas",
+      "atik_kodu": "15 01 02",
+      "veren": "Gida, ambalaj ve montaj firmalari",
+      "alan": "Plastik granul (geri donusum) tesisi",
+      "ornek_alici": "Lisansli plastik geri kazanim tesisleri",
+      "kanit": ["https://www.dha.com.tr/foto-galeri/atiklar-ekonomiye-kadinlar-istihdama-kazandiriliyor-2956277"],
+      "kacinilan_tCO2e_per_ton": 1.05
+    },
+    {
+      "atik": "Tekstil kirpintisi",
+      "atik_kodu": "04 02 22",
+      "veren": "Konfeksiyon atolyeleri",
+      "alan": "Geri donusturulmus elyaf / iplik",
+      "ornek_alici": "Bursa'da OSB atiklarini turune gore ayiran kooperatif tesisi tekstili geri kazanima gonderiyor.",
+      "kanit": ["https://www.dha.com.tr/foto-galeri/atiklar-ekonomiye-kadinlar-istihdama-kazandiriliyor-2956277"],
+      "kacinilan_tCO2e_per_ton": null
+    },
+    {
+      "atik": "Aritilmis atik su",
+      "atik_kodu": "su",
+      "veren": "OSB merkezi aritma tesisi",
+      "alan": "Fabrika proses suyu",
+      "ornek_alici": "DOSAB (Bursa): aritilan suyun yaklasik 4 milyon metrekupunu yeniden uretimde kullaniyor.",
+      "kanit": ["https://www.ekonomigazetesi.com/sehirler/bursanin-osbleri-yesillenmek-icin-harekete-gecti-27038"],
+      "kacinilan_tCO2e_per_ton": null,
+      "not": "Metrik m3 su; CO2 icin pompa enerjisi kWh x sebeke faktoru kullanilir."
+    }
+  ],
+  "ornek_firma": {
+    "aciklama": "Burdur'da 30 kisilik ornek mobilya atolyesi, bir yillik atik (ornek veri, gercek firma degil)",
+    "atiklar_ton": {"oluklu_karton": 12, "demir_talasi": 8, "ahsap_talas": 45, "plastik_ambalaj": 3, "karisik_atik": 4},
+    "once": {
+      "geri_kazanima_giden_ton": 20,
+      "aciklama": "Karton ve demiri hurdaci aliyor; talas, plastik ve karisik atik depolamaya gidiyor.",
+      "geri_kazanim_orani_yuzde": 27.8,
+      "raporlanan_kacinilan_tCO2e": 60.2
+    },
+    "sonra": {
+      "geri_kazanima_giden_ton": 53,
+      "aciklama": "Platform 30 ton talasi levha fabrikasina, 3 ton plastigi granul tesisine eslestirdi; 15 ton talas ve 4 ton karisik atik hala depolamada.",
+      "geri_kazanim_orani_yuzde": 73.6,
+      "yeni_eslesmelerden_kacinilan_tCO2e": 27.6,
+      "toplam_raporlanan_kacinilan_tCO2e": 87.8
+    }
+  },
+  "yil_sonu_raporu_alanlari": [
+    "Atik kodu bazinda yillik miktar (ton)",
+    "Her atigin gittigi yer ve R/D islem kodu",
+    "Geri kazanim orani ve bir onceki yila gore degisim",
+    "Kacinilan tCO2e (faktor ve kaynagi gorunur)",
+    "Bertaraf yerine geri kazanimla tasarruf edilen / kazanilan TL",
+    "31 Mart atik beyanina (TABS) hazir tablo",
+    "Sonraki yil icin 3 eslesme onerisi"
+  ]
+}

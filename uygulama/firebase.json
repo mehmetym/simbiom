@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "site": "simbiom",
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "**/.*", "**/node_modules/**", "KURULUM.md", "_eski-surum/**"],
+    "headers": [
+      { "source": "**/*.@(js|html|css)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

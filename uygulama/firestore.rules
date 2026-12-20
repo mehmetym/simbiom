@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Demo: yalnızca bu dört koleksiyon, 20 Ocak 2027'ye kadar açık.
+    match /{koleksiyon}/{id} {
+      allow read, write: if koleksiyon in ['ilanlar', 'juri', 'kayitlar', 'sahne']
+                         && request.time < timestamp.date(2027, 1, 20);
+    }
+  }
+}

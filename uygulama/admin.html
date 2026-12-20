@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Simbiom · sunum paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./stil.css">
+<style>
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo-im { height: 28px; width: auto; display: block; }
+.lg-harf { fill: #1a4635; } .lg-yay { fill: #aee34b; }
+.logo-ek { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.asistan { margin-top: 14px; border-radius: 8px; padding: 14px 16px; background: #1a4635; color: #eef3e6; font-size: 16px; line-height: 1.45; }
+.asistan b { color: #aee34b; display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+.beyan { margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 13px; background: rgba(255,255,255,.08); border-radius: 6px; padding: 10px 12px; white-space: pre-line; }
+.faz[aria-pressed="true"] { background: var(--murekkep); color: #fff; }
+a.btn { text-decoration: none; }
+.duzen { max-width: 1280px; margin: 0 auto; padding: 24px 20px 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.sol { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; }
+.sag { flex: 1.3 1 480px; display: flex; flex-direction: column; gap: 22px; }
+.kutu { border: 2px solid var(--murekkep); border-radius: 10px; padding: 20px; background: #fff; }
+.kutu h2 { font-size: 24px; font-weight: 850; margin-bottom: 14px; }
+label { font-weight: 700; font-size: 15px; display: block; margin-bottom: 6px; }
+textarea, select {
+  width: 100%; border: 2px solid var(--murekkep); border-radius: 6px; padding: 12px 14px; font-size: 20px; background: #fff;
+}
+select { font-size: 16px; min-height: 48px; }
+textarea { min-height: 84px; resize: vertical; }
+.satir { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+.mic[aria-pressed="true"] { background: #B3261E; border-color: #B3261E; }
+.mic-nokta { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.mic[aria-pressed="true"] .mic-nokta { animation: nabiz 1s infinite; }
+@keyframes nabiz { 50% { opacity: .2; } }
+.secim { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin: 0; min-height: 44px; }
+.secim input { width: 20px; height: 20px; }
+.onizleme { margin-top: 14px; background: #EEF2EA; border-radius: 6px; padding: 12px 14px; font-size: 15px; min-height: 48px; }
+.onizleme.hata { background: #FDECEA; }
+.hazirlar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hazir { border: 2px solid var(--murekkep); background: #fff; border-radius: 999px; padding: 0 14px; min-height: 40px; font-weight: 600; font-size: 14px; }
+.bilgi { font-size: 14px; color: var(--gri); min-height: 21px; margin-top: 8px; }
+
+.sayilar { display: flex; flex-wrap: wrap; gap: 18px 36px; background: var(--murekkep); color: #EEF3E6; border-radius: 10px; padding: 22px; }
+.sayilar .buyuk { font-size: clamp(36px, 5vw, 56px); font-weight: 850; line-height: 1; color: #AEE34B; }
+.sayilar .etiket { color: #A9B6A5; }
+.juriler { font-size: 14px; color: #C9D2C4; flex-basis: 100%; }
+
+.akis { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.akis li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--cizgi); }
+.akis li:last-child { border-bottom: 0; }
+.akis .ad { font-weight: 800; font-size: 18px; }
+.akis .alt { font-size: 14px; color: var(--gri); }
+.akis .sag-uc { text-align: right; }
+
+.qr { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.qr img { width: 220px; height: 220px; image-rendering: pixelated; border: 1px solid var(--cizgi); }
+.qr .adres { font-size: 14px; overflow-wrap: anywhere; }
+.qrler { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-top: 14px; }
+.qrler figure { margin: 0; text-align: center; font-size: 13px; }
+.qrler img { width: 140px; height: 140px; image-rendering: pixelated; }
+details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.tehlike { border-color: #B3261E; color: #B3261E; background: transparent; }
+@media print { .ust, .sol, .sayilar, .akiskutu, .tehlike { display: none !important; } .kutu { border: 0; } details { display: block; } }
+</style>
+</head>
+<body>
+<header class="ust">
+  <span class="logo"><span id="logo"></span><span class="logo-ek">sunum paneli</span></span>
+  <span id="baglanti" class="durum">Bağlanıyor</span>
+</header>
+
+<div class="duzen">
+  <div class="sol">
+    <section class="kutu" aria-labelledby="ilanBaslik">
+      <h2 id="ilanBaslik">İlan ver</h2>
+      <label for="mesaj">Mesaj (yaz ya da konuş)</label>
+      <textarea id="mesaj" placeholder="30 ton talaşım var"></textarea>
+      <div class="satir">
+        <button id="mic" class="btn mic" type="button" aria-pressed="false"><span class="mic-nokta" aria-hidden="true"></span><span id="micYazi">Konuş</span></button>
+        <button id="gonder" class="btn" type="button">Jürilere gönder</button>
+        <label class="secim" for="oto"><input id="oto" type="checkbox" checked> Konuşma bitince gönder</label>
+        <label class="secim" for="sesli"><input id="sesli" type="checkbox" checked> Asistan sesli cevap versin</label>
+      </div>
+      <div id="onizleme" class="onizleme" aria-live="polite">Örnek: “30 ton talaşım var”</div>
+      <div style="margin-top:14px">
+        <label for="veren">İlanı veren firma</label>
+        <select id="veren"></select>
+      </div>
+      <div style="margin-top:14px">
+        <div class="etiket">Hazır mesajlar (mikrofon çalışmazsa)</div>
+        <div id="hazirlar" class="hazirlar"></div>
+      </div>
+      <div id="bilgi" class="bilgi" role="status"></div>
+      <div id="asistan" class="asistan" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="kutu" aria-labelledby="sahneBaslik">
+      <h2 id="sahneBaslik">Büyük ekran</h2>
+      <p class="kucuk" style="margin-top:0">Sahneyi projeksiyonda açın, bir kez tıklayıp sesi açın. Aşağıdaki düğmeler ya da sahnede 1, 2, 3 tuşları ekranı değiştirir.</p>
+      <div class="satir">
+        <a id="sahneLink" class="btn" href="./sahne.html" target="_blank" rel="noopener">Sahneyi aç</a>
+        <button class="btn acik faz" type="button" data-faz="canli">1 · Canlı</button>
+        <button class="btn acik faz" type="button" data-faz="kapanis">2 · Toplam etki</button>
+        <button class="btn acik faz" type="button" data-faz="olcek">3 · 418 OSB</button>
+      </div>
+    </section>
+
+    <section class="kutu" aria-labelledby="qrBaslik">
+      <h2 id="qrBaslik">Jüri kodu</h2>
+      <div class="qr">
+        <div id="qrAna"></div>
+        <div style="flex:1 1 200px">
+          <p class="adres mono" id="adres"></p>
+          <button id="kopyala" class="btn acik" type="button">Bağlantıyı kopyala</button>
+        </div>
+      </div>
+      <details>
+        <summary>Kişiye özel kodlar (her jüri farklı fabrika olsun)</summary>
+        <div id="qrler" class="qrler"></div>
+        <p class="kucuk">Sayfayı yazdırırsanız yalnızca bu kodlar çıkar.</p>
+      </details>
+    </section>
+  </div>
+
+  <div class="sag">
+    <div class="sayilar" aria-live="polite">
+      <div><div id="topCo2" class="buyuk">0,0</div><div class="etiket">t CO₂e kaçınıldı</div></div>
+      <div><div id="topEs" class="buyuk">0</div><div class="etiket">eşleşme</div></div>
+      <div><div id="topTon" class="buyuk">0</div><div class="etiket">ton atık hammadde oldu</div></div>
+      <div><div id="juriSay" class="buyuk">0</div><div class="etiket">jüri bağlı</div></div>
+      <div id="juriler" class="juriler"></div>
+    </div>
+    <section class="kutu akiskutu" aria-labelledby="akisBaslik">
+      <h2 id="akisBaslik">Canlı akış</h2>
+      <ol id="akis" class="akis"></ol>
+      <p id="bos" class="kucuk">Henüz ilan yok.</p>
+      <div class="satir"><button id="sifirla" class="btn tehlike" type="button">Demoyu sıfırla</button></div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="module" src="./admin.js"></script>
+</body>
+</html>
